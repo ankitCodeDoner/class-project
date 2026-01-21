@@ -1,6 +1,10 @@
+import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
 
 const Dashboard = () => {
+  const token = localStorage.getItem("token");
+  const decodedToken = jwtDecode(token);
+  console.log(decodedToken);
   const navigate = useNavigate();
   const logout = () => {
     localStorage.removeItem("token");
@@ -15,8 +19,20 @@ const Dashboard = () => {
 
         <div className="flex items-center gap-3 mt-4 md:mt-0">
           <div className="text-right">
-            <p className="text-sm font-medium text-gray-700">Admin</p>
-            <p className="text-xs text-gray-500">admin@example.com</p>
+            <p className="text-sm font-medium text-gray-700">
+              {
+                decodedToken[
+                  "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+                ]
+              }
+            </p>
+            <p className="text-xs text-gray-500">
+              {
+                decodedToken[
+                  "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
+                ]
+              }
+            </p>
           </div>
           <div className="w-10 h-10 rounded-full bg-red-500 text-white flex items-center justify-center font-semibold">
             A

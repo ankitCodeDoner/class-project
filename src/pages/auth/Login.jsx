@@ -22,6 +22,7 @@ const Login = () => {
   }, [navigate]);
 
   const onSubmit = async (values) => {
+    console.log(values);
     try {
       const response = await baseUrl.post("Auth/login", values);
       console.log(response.data);
