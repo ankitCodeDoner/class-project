@@ -1,14 +1,37 @@
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
+import { baseUrl } from "../../services/baseurl";
+import { useEffect, useState } from "react";
+import Profile from "../profile/Profile";
 
 const Dashboard = () => {
-  const token = localStorage.getItem("token");
-  const decodedToken = jwtDecode(token);
-  console.log(decodedToken);
+  const [user, setUser] = useState(null);
   const navigate = useNavigate();
   const logout = () => {
     localStorage.removeItem("token");
     navigate("/login");
+  };
+
+  useEffect(() => {
+    getUser();
+  }, []);
+
+  const getUser = async () => {
+    try {
+      const response = await baseUrl.get(
+        "Auth/me",
+        //   ,
+        //   {
+        //   headers: {
+        //     Authorization: `Bearer ${token}`,
+        //   },
+        // }
+      );
+      console.log(response.data);
+      setUser(response.data);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
@@ -16,19 +39,18 @@ const Dashboard = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-center mb-6">
         <h1 className="text-2xl font-semibold text-gray-800">Dashboard</h1>
-
-        <div className="flex items-center gap-3 mt-4 md:mt-0">
+        {/* <div className="flex items-center gap-3 mt-4 md:mt-0">
           <div className="text-right">
             <p className="text-sm font-medium text-gray-700">
               {
-                decodedToken[
+                decode[
                   "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
                 ]
               }
             </p>
             <p className="text-xs text-gray-500">
               {
-                decodedToken[
+                decode[
                   "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
                 ]
               }
@@ -37,7 +59,8 @@ const Dashboard = () => {
           <div className="w-10 h-10 rounded-full bg-red-500 text-white flex items-center justify-center font-semibold">
             A
           </div>
-        </div>
+        </div> */}
+        <Profile />
       </div>
       <div className="flex justify-end">
         <button
