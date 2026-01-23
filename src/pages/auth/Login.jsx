@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { baseUrl } from "../../services/baseurl";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -106,7 +106,10 @@ const Login = () => {
 
         {/* Footer */}
         <p className="text-center text-sm text-gray-500 mt-4">
-          © 2026 Your Company
+          Don't have an account?{" "}
+          <Link to="/signup" className="text-red-500 hover:underline">
+            Sign Up
+          </Link>
         </p>
       </div>
     </div>
